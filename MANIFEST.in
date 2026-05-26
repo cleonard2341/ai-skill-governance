@@ -1,0 +1,33 @@
+# MANIFEST.in for ai-skill-governance
+# Controls files included in source distribution (sdist)
+
+include README.md
+include LICENSE
+include CHANGELOG.md
+include pyproject.toml
+
+# Include all Python source files
+recursive-include src *.py
+recursive-include src *.typed
+
+# Include tests (good for transparency and contributors)
+recursive-include tests *.py
+
+# Exclude unnecessary files
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.egg-info
+global-exclude __pycache__
+global-exclude .DS_Store
+global-exclude *.so
+global-exclude build
+global-exclude dist
+global-exclude *.whl
+
+# Prune development and git files
+prune .git
+prune .github
+prune __pycache__
+prune build
+prune dist
+prune *.egg-info
