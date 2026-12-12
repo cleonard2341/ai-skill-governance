@@ -2,6 +2,20 @@
 
 All notable changes to AI Skill Governance will be documented in this file.
 
+## [0.3.1] - 2026-12-12
+
+### Fixed
+- Auto-merge now compares skill name and description, stores the merged `Skill`, and records a string name in history
+- `MergeEngine.merge()`, `SkillRegistry.perform_merge()`, and `register_safe()` accept `force=True`, matching their error messages
+- `skill-gov status` and `skill-gov merge` load and save a real registry file instead of a hardcoded demo
+- Click is a core dependency so `skill-gov` imports on a standard install
+- LangChain `get_tools()` returns the registry's current tools after a merge
+- Merged wrappers log secondary failures and propagate primary exceptions instead of swallowing them
+- `load()` restores saved skill metadata
+
+### Removed
+- Personal donation-account links from the README
+
 ## [0.3.0] - 2026-05-26
 
 ### Added

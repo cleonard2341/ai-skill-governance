@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-skill-governance"
-version = "0.3.0"
+version = "0.3.1"
 description = "Govern AI skill growth through intelligent merging of similar capabilities — no blocking, only consolidation. Built for LangChain, CrewAI, and custom agent systems."
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,9 @@ authors = [
     {name = "brody4321"}
 ]
 requires-python = ">=3.8"
-dependencies = []
+dependencies = [
+    "click>=8.0",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -33,6 +35,7 @@ keywords = ["ai", "skills", "governance", "merging", "agent", "llm", "capability
 fuzzy = ["rapidfuzz>=3.0.0"]
 cli = ["click>=8.0"]
 semantic = ["sentence-transformers>=2.2.0", "torch>=2.0.0"]
+dev = ["pytest>=7.0"]
 
 [project.scripts]
 skill-gov = "ai_skill_governance.cli:main"
@@ -47,3 +50,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 ai_skill_governance = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

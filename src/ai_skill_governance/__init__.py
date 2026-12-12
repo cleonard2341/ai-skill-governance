@@ -9,5 +9,5 @@ from .models import Skill
 from .semantic_similarity import calculate_semantic_similarity, is_semantic_available
 from .visualization import SkillGraph
 
-__version__ = "0.3.0"  # Visualization layer + Phase 3 completion
+__version__ = "0.3.1"
 __all__ = ["SkillRegistry", "MergeEngine", "Skill", "calculate_semantic_similarity", "is_semantic_available", "SkillGraph"]

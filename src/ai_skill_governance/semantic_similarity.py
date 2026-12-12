@@ -54,7 +54,12 @@ def calculate_semantic_similarity(text1: str, text2: str) -> float:
             np.linalg.norm(embeddings[0]) * np.linalg.norm(embeddings[1])
         )
         return float(max(0.0, min(1.0, similarity)))
-    except Exception:
+    except Exception as exc:
+        warnings.warn(
+            f"Semantic similarity failed ({exc}); falling back to string similarity.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         from .similarity import calculate_similarity
         return calculate_similarity(text1, text2)
 
