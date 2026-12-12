@@ -14,8 +14,8 @@ class CrewAISkillGovernor:
     Helps manage and merge agent tools/skills.
     """
 
-    def __init__(self, threshold: float = 0.75):
-        self.registry = SkillRegistry(default_threshold=threshold)
+    def __init__(self, threshold: float = 0.75, merge_mode: str = "suggest"):
+        self.registry = SkillRegistry(default_threshold=threshold, merge_mode=merge_mode)
 
     def register_skill(self, name: str, func: Callable, description: str = ""):
         """Register a CrewAI skill/tool."""

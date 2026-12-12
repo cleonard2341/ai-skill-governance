@@ -4,6 +4,7 @@ Lightweight core (difflib) + optional rapidfuzz acceleration.
 """
 
 import difflib
+import warnings
 from typing import Tuple, Optional
 
 try:
@@ -37,8 +38,12 @@ def calculate_similarity(text1: str, text2: str, method: str = "hybrid") -> floa
         try:
             from .semantic_similarity import calculate_semantic_similarity
             return calculate_semantic_similarity(text1, text2)
-        except Exception:
-            pass  # Fall back to hybrid
+        except Exception as exc:
+            warnings.warn(
+                f"Semantic similarity failed ({exc}); falling back to string similarity.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
     
     # Hybrid approach (always available)
     seq_ratio = difflib.SequenceMatcher(None, text1, text2).ratio()
